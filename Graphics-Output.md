@@ -15,7 +15,7 @@ We did not hypothesize anything in advance of this investigation. It was origina
 3. In the explorer we selected the TDBCursor to be attached to `self` to execute to following code and print its result: `(HMTraceParser new messageGraphFrom: self) asJsonString`. This returns a graph with directed, weighted edges, where the direction indicates which context called which method. The weight reflects how many times that call occurred throughout the trace.
 4. We then copied that JSON string into a JavaScript Object to use it with a d3-force simulation, hoping this would reveal communication clusters
 
-**Result**:
+**Results**:
 
 The forces simulation can be seen on the [github pages entry](https://lucprestin.github.io/Hidden-Modularity/messageGraph.html). Please note that the canvas allows dragging it around with the mouse and zooming with the mouse wheel. If some label is not readable, a click on the corresponding circle prints it into the debugger console.
 
