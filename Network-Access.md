@@ -1,4 +1,4 @@
-## `Morph>>drawOn:`
+## `WebClient httpGet: 'https://squeak.org'`
 
 **Idea**:
 
