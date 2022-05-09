@@ -10,7 +10,10 @@ We did not hypothesize anything in advance of this investigation. It was origina
 
 **Approach**:
 
-We created the [HMTracedMorph](https://github.com/LucPrestin/Hidden-Modularity/tree/main/packages/HiddenModularity.package/HMTracedMorph.class), a morph subclass that overrides `Morph>>drawOn:` and executes `[super drawOn: aCanvas] traceAndDebug` in it. We then used the [HMTraceParser](https://github.com/LucPrestin/Hidden-Modularity/tree/main/packages/HiddenModularity.package/HMTraceParser.class) to create a graph with directed, weighted edges, where the direction indicates which context called which method. The weight reflects how many times that call occurred throughout the trace. We then put the resulting graph into a forces simulation to better identify clusters.
+1. We created the [HMTracedMorph](https://github.com/LucPrestin/Hidden-Modularity/tree/main/packages/HiddenModularity.package/HMTracedMorph.class), a morph subclass that overrides `Morph>>drawOn:` and executes `[super drawOn: aCanvas] traceAndDebug` in it.
+2. We opened the model explorer on the TraceDebugger to inspect the underlying data.
+3. In the explorer we selected the TDBCursor to be attached to `self` to execute to following code and print its result: `(HMTraceParser new messageGraphFrom: self) asJsonString`. This returns a graph with directed, weighted edges, where the direction indicates which context called which method. The weight reflects how many times that call occurred throughout the trace.
+4. We then copied that JSON string into a JavaScript Object to use it with a d3-force simulation, hoping this would reveal communication clusters
 
 **Result**:
 
