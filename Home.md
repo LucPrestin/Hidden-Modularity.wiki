@@ -9,12 +9,18 @@ Objects and the messages they send to each other are the basis of any object-ori
 This project aims at exploring and documenting the main features of Squeak/Smalltalk regarding the communication structure. These features include, but are not limited to:
 
 - User Input
-- Graphics Output
-- Network Access
+- [Graphics Output](https://github.com/LucPrestin/Hidden-Modularity/wiki/Graphics-Output)
+- [Network Access](https://github.com/LucPrestin/Hidden-Modularity/wiki/Network-Access)
 
 Furthermore, we want to reveal the modular structure that cross cuts the static structure such as the inheritance tree or protocol definitions.
 
 This information is then used to sketch new ideas for new exploratory programming tools
+
+## Methods
+
+We are looking into different ways to analyse the traces for their structure. So far we used the following methods:
+
+- [Message Graphs](https://github.com/LucPrestin/Hidden-Modularity/wiki/Message-Graphs)
 
 ## Related Work
 
