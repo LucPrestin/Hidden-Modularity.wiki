@@ -1,5 +1,5 @@
 * [Home](https://github.com/LucPrestin/Hidden-Modularity/wiki/)
-* [Examined Parts of Squeak/Smalltalk](https://github.com/LucPrestin/Hidden-Modularity/wiki/Entry-Points)
+* [Entry Points / Examined Parts](https://github.com/LucPrestin/Hidden-Modularity/wiki/Entry-Points)
   * [Graphics Output](https://github.com/LucPrestin/Hidden-Modularity/wiki/Graphics-Output)
   * [Network Access](https://github.com/LucPrestin/Hidden-Modularity/wiki/Network-Access)
 * Analysis Methods
