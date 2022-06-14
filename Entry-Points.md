@@ -9,7 +9,7 @@ However, these areas are quite broad so they need to be broken down to specific 
 
 - [Division by Zero]() (Exception Handling)
 - [Opening a Morph in the World](https://github.com/LucPrestin/Hidden-Modularity/wiki/Opening-a-Morph-in-the-World) (Graphics Output)
-- [Fetching the Google Website]() (Network Access)
+- [Fetching the Google Website](https://github.com/LucPrestin/Hidden-Modularity/wiki/Fetching-the-Google-Website) (Network Access)
 - [Code Browser Opening]() (Graphics Output)
 - [Object Explorer Opening]() (Graphics Output)
 
