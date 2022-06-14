@@ -1,4 +1,4 @@
-## `WebClient httpGet: 'https://squeak.org'`
+## `WebClient httpGet: 'https://google.com'`
 
 **Idea**:
 
