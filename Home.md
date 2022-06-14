@@ -6,15 +6,9 @@ Objects and the messages they send to each other are the basis of any object-ori
 
 ## Research Goal
 
-This project aims at exploring and documenting the main features of Squeak/Smalltalk regarding the communication structure. These features include, but are not limited to:
+This project aims at exploring and documenting the main features of Squeak/Smalltalk regarding the communication structure. Furthermore, we want to reveal the modular structure that cross cuts the static structure such as the inheritance tree or protocol definitions. This information is then used to sketch new ideas for new exploratory programming tools.
 
-- User Input
-- [Graphics Output](https://github.com/LucPrestin/Hidden-Modularity/wiki/Graphics-Output)
-- [Network Access](https://github.com/LucPrestin/Hidden-Modularity/wiki/Network-Access)
-
-Furthermore, we want to reveal the modular structure that cross cuts the static structure such as the inheritance tree or protocol definitions.
-
-This information is then used to sketch new ideas for new exploratory programming tools
+The examined parts can be found at the [entry point wiki page](https://github.com/LucPrestin/Hidden-Modularity/wiki/Entry-Points).
 
 ## Methods
 
