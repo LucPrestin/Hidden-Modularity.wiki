@@ -35,9 +35,11 @@ The message graphs potentially has two clusters
 **Some detailed looks**:
 
 All TextConverter subclasses
+
 ![image](https://user-images.githubusercontent.com/40767277/174731805-1265275b-f6c8-42ff-b2b8-9f3bd6e8d375.png)
 
 In yellow: Classes that belong to handling web requests
+
 ![image](https://user-images.githubusercontent.com/40767277/174732642-fce718f3-b7d8-4115-af10-b1ff7ff3779c.png)
 
 ### Message Category Graph
