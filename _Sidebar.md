@@ -7,5 +7,6 @@
   * [Opening an Object Explorer](https://github.com/LucPrestin/Hidden-Modularity/wiki/Opening-an-Object-Explorer)
 * Analysis Methods
   * [Message Graphs](https://github.com/LucPrestin/Hidden-Modularity/wiki/Message-Graphs)
+  * [Message Category Graphs](https://github.com/LucPrestin/Hidden-Modularity/wiki/Message-Category-Graphs)
 * [Meeting Protocols](https://github.com/LucPrestin/Hidden-Modularity/wiki/Meeting_Notes)
 
