@@ -43,3 +43,9 @@ In yellow: Classes that belong to handling web requests
 ![image](https://user-images.githubusercontent.com/40767277/174732642-fce718f3-b7d8-4115-af10-b1ff7ff3779c.png)
 
 ### Message Category Graph
+
+**Overview**:
+
+![image](https://user-images.githubusercontent.com/40767277/174733505-eb7ee0b3-9772-43be-b86b-cceb36f607c3.png)
+
+**Some detailed looks**:
