@@ -4,6 +4,7 @@ As said in the research goal, we aim to explore and document the main features o
 - Graphics Output
 - Network Access
 - Exception handling
+- Event handling
 
 However, these areas are quite broad so they need to be broken down to specific scenarios. These scenarios (and their category) are:
 
