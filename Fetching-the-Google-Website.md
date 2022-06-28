@@ -82,3 +82,5 @@ The cluster of `TextConverters` are so small, that the cannot be seen on this zo
 ![image](https://user-images.githubusercontent.com/40767277/176173465-3f2e0409-d432-4d0c-be4b-4e2f1768a59c.png)
 
 Thus, we conclude that of the text converters, only the `ISO88591TextConverter` is used and that to a substancial part.
+
+## Conclusion
