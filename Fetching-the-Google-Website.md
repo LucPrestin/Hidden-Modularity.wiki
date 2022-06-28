@@ -1,53 +1,31 @@
-TODO: update
+## Scenario description
 
-## Idea
-
-From issue [#16](https://github.com/LucPrestin/Hidden-Modularity/issues/16): It would be interesting to see what happens on network access. A simple entry point would be 
-
-## Traced Code
-
-See [HMCodeSnippetStorage>>fetchingGoogle](https://github.com/LucPrestin/Hidden-Modularity/blob/main/packages/HiddenModularity.package/HMCodeSnippetStorage.class/class/fetchingGoogle.st):
-
-```Smalltalk
-WebClient httpGet: 'https://squeak.org'
-```
-
-## Hypothesis
-
-The message graphs potentially has two clusters
-1. Things that relate to the http protocol: handling requests, fetching the result, ...
-2. String manipulation: creating the fetch url, parsing the results, ...
+One of the main features of Squeak are its capabilities to access network resource. Part of it is the `WebClient` class. It offers an interface to make different http request to web resources. We chose to trace an http get request in its construction, postulation and result parsing.
 
 ## Approach
 
-1. Trace the code above
+1. Trace a http get request
 2. Use the HMTraceParser to extract message graphs
-  - Extract the [message graph](https://github.com/LucPrestin/Hidden-Modularity/wiki/Message-Graphs)
-  - Extract the [message category graph]()
-  - For both, calculate the size of nodes by the amount of incoming edges
-3. Visualize both graphs with a force simulation
+   - Extract the communication graph on class granularity to get a sense for participating classes
+   - Extract the communication method category graph to get a sense for which interfaces of which classes is used in the communication
+   - Extract the method category graph to get a sense for which interfaces are used 
+3. Visualize all graphs with a force simulation
+4. Try to verify and falsify the hypothesis based on the graphs
+5. See what other insights we can get
+
+## Hypothesis
+
+- The WebClient plays a comparatively small role, as it only needs to create a request object and send it
+- The WebRequest is the central part of this trace. It should encapsulate the request generation, result parsing and so on
+- String parsing should be a big cluster as well
+
+## Experiment
+
+**Code to trace**:
+
+```SmallTalk
+(WebClient httpGet: 'https://google.com') content
+```
 
 ## Results
 
-### Message Graph
-
-**Overview**:
-![image](https://user-images.githubusercontent.com/40767277/174731539-9d6f74ae-3693-40b9-9289-eeb2a4b67e11.png)
-
-**Some detailed looks**:
-
-All TextConverter subclasses
-
-![image](https://user-images.githubusercontent.com/40767277/174731805-1265275b-f6c8-42ff-b2b8-9f3bd6e8d375.png)
-
-In yellow: Classes that belong to handling web requests
-
-![image](https://user-images.githubusercontent.com/40767277/174732642-fce718f3-b7d8-4115-af10-b1ff7ff3779c.png)
-
-### Message Category Graph
-
-**Overview**:
-
-![image](https://user-images.githubusercontent.com/40767277/174733505-eb7ee0b3-9772-43be-b86b-cceb36f607c3.png)
-
-**Some detailed looks**:
