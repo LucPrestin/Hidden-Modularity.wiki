@@ -1,3 +1,5 @@
+TODO: update
+
 **Description**
 
 One way to find hidden modules is to look at who sends messages to whom and how often. This can be mapped in a directed edge weighted graph. An edge runs from the sender to the receiver. The edge weight corresponds to the number of messages the sender sends to the receiver. The higher the edge weights, the more likely it can be assumed that sender and receiver belong to the same semantic module in a given trace.
