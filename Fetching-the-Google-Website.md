@@ -45,7 +45,7 @@ One of the main features of Squeak are its capabilities to access network resour
 
 ![image](https://user-images.githubusercontent.com/40767277/176167728-0238dd40-f7a0-46e3-83b0-0f1ebbd56f43.png)
 
-**node size calculated by amount of incoming and outgoing edges:
+**node size calculated by amount of incoming and outgoing edges**:
 
 ![image](https://user-images.githubusercontent.com/40767277/176168564-e7ed3ca5-7d73-49c5-9f62-a804e0b4bb08.png)
 
