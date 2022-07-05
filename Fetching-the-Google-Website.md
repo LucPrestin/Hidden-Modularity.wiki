@@ -33,53 +33,47 @@ One of the main features of Squeak are its capabilities to access network resour
 
 #### Communication Graphs
 
-**node size equal for all nodes**:
-
-![image](https://user-images.githubusercontent.com/40767277/176166031-ce9a0355-454c-4f61-80b5-685b2bf1fd1a.png)
-
-**node size calculated by amount of incoming edges**:
-
-![image](https://user-images.githubusercontent.com/40767277/176166774-532bef3f-54bb-4d7f-a99a-aae620d1a9f5.png)
-
-**node size calculated by amount of outgoing edges**:
-
-![image](https://user-images.githubusercontent.com/40767277/176167728-0238dd40-f7a0-46e3-83b0-0f1ebbd56f43.png)
-
-**node size calculated by amount of incoming and outgoing edges**:
-
-![image](https://user-images.githubusercontent.com/40767277/176168564-e7ed3ca5-7d73-49c5-9f62-a804e0b4bb08.png)
+| ![image](https://user-images.githubusercontent.com/40767277/177262095-1fd58499-0832-40df-a9fd-5d61c0d7bfb4.png) | ![image](https://user-images.githubusercontent.com/40767277/177262353-46695466-0d3c-42b7-a27c-91ddb45c5535.png) |
+|:---:|:---:|
+| node size equal for all nodes  | node size calculated by amount of incoming and outgoing edges |
+|  ![image](https://user-images.githubusercontent.com/40767277/177262188-83218ec6-d025-4074-a844-88e6bdd3cb7a.png) | ![image](https://user-images.githubusercontent.com/40767277/177262263-1847d017-c74b-4237-a359-4865ede9d1a8.png)  |
+| node size calculated by amount of incoming edges  | node size calculated by amount of outgoing edges  |
 
 ### Hypothesis 1: The WebClient plays a small role
 
+For this, we can have a look at the graph with node sized adjusted by the amount of incoming and outgoing edges. 
+
+| ![image](https://user-images.githubusercontent.com/40767277/177266619-098b8725-2f36-4255-96b2-82694645e74e.png) | ![image](https://user-images.githubusercontent.com/40767277/177266747-91099dd7-abcc-43b6-aa05-3fc26c0fca62.png) | ![image](https://user-images.githubusercontent.com/40767277/177267268-c84913ba-3467-4110-bce1-3bd8903a4e73.png) |
+|:---:|:---:|:---:|
+| Incoming Edges | Outgoing Edges | Incoming and Outgoing Edges |
+
+Interestingly, the WebClient seems to be as big as the WebResponse and bigger than the WebRequest. The way that these sizes are calculated suggests, that there were more method calls from and to the WebClient than the WebRequest. This indicates that the WebClient is in fact quite important and the Hypothesis is false.
+
 ### Hypothesis 2: The WebRequest is the central part
+
+For this, we can haave a look at the graph with node sized adjusted by the amount of incoming and outgoing edges.
+
+| ![image](https://user-images.githubusercontent.com/40767277/177266619-098b8725-2f36-4255-96b2-82694645e74e.png) | ![image](https://user-images.githubusercontent.com/40767277/177266747-91099dd7-abcc-43b6-aa05-3fc26c0fca62.png) | ![image](https://user-images.githubusercontent.com/40767277/177267268-c84913ba-3467-4110-bce1-3bd8903a4e73.png) |
+|:---:|:---:|:---:|
+| Incoming Edges | Outgoing Edges | Incoming and Outgoing Edges |
+
+Interestingly, the WebRequest is comparatively small in each of these graphs. This suggests that it actually does less than the WebClient or WebResponse.
+
+An explanation for why the WebRequest is smaller than the WebResponse is that the Trace is not only about the request, but also the result parsing. A new trace without the result parsing should be made.
 
 ### Hypothesis 3: String parsing is a big cluster
 
-From the communication graph:
+From the general graph above, we can see that many different Text converters are part of the communication. But it does not show, how much they actually communicate. For this, we can use a graph that calculates the node sizes by incoming, outgoing, or both kind of edges.
 
-![image](https://user-images.githubusercontent.com/40767277/176166207-1928d4be-3cd8-4699-a1fa-7e3841550b1f.png)
+| ![image](https://user-images.githubusercontent.com/40767277/177262697-e4fe76d9-5590-4c8f-b3fc-5b7de46059d3.png)  | ![image](https://user-images.githubusercontent.com/40767277/177262805-00edf8a4-fa7a-49bb-911c-af80b1cc9a7e.png)  | ![image](https://user-images.githubusercontent.com/40767277/177262895-978ef353-7570-4cc9-bbd0-882ed88ca50f.png)  |
+|:---:|:---:|:---:|
+| Incoming Edges  |  Outgoing Edges | Incoming and Outgoing Edges  |
 
-Many different Text converters are part of the communication. But as this graph only shows, what classes are part of the communication. It does not show, how much they actually communicate. For this, we can use a graph that calculates the node sizes by incoming, outgoing, or both kind of edges. Firstly, incoming messages:
-
-![image](https://user-images.githubusercontent.com/40767277/176167471-6488de29-2380-4357-abe7-6b1f01e50c6a.png)
-
-We can see, that most text converter subclasses stay at the same size. Only the super class `TextConverter`, the `UTF8TextConverter`, and the `ISO88591TextConverter` are drawn larger, which suggests that only those two actually play some role in the scenario. However, these are only the messages sent to these classes and their objects. It does not necessarily mean, that they provide much for the scenario. Therefore it makes sense to have a look at node sizes by outgoing edges.
-
-![image](https://user-images.githubusercontent.com/40767277/176167792-ab611802-083e-4ffd-8ea0-383d0b69e6c9.png)
-
-It looks very similar to the graph with node sizes by incoming edges. This suggests, that also only these classes actively participate in the scenario, all other TextConverter subclasses seem to not be used really. 
+We can see, that most text converter subclasses stay at the same size. Only the super class `TextConverter`, the `UTF8TextConverter`, and the `ISO88591TextConverter` are drawn larger, which suggests that only those actually play some role in the scenario. As the incoming and outgoing edges based graphs look similar, it seems as if those three really are communicating and the rest not.
 
 When looking at the code, this is also what we can see there. When building the content string, the WebResponse asks the TextConverter class for a new converter specialized for its encoding. The TextConverter class object then iterates over all its subclasses to ask them whether they can handle that encoding. The first one that answers that it can is then used for the actual conversion. This can also be seen when drawing the edges of the graph. This time, all edges are taken into account for the node size calculation.
 
-![image](https://user-images.githubusercontent.com/40767277/176170672-79fda99e-5865-4632-b558-4638e7d0d078.png)
-
-The converters that are actually used thus seem to be the `UTF8TextConverter` and the `ISO88591TextConverter`. To check on that, we can also adjust the node sizes for the edge weights. The edge weights translate to how often a message was sent between these two classes. When doing that, we get this image:
-
-![image](https://user-images.githubusercontent.com/40767277/176173179-d10146b4-90b8-43e5-882a-770faf8457dd.png)
-
-The cluster of `TextConverters` are so small, that the cannot be seen on this zoom level. The big blue node is the `ISO88591TextConverter`. The `UTF8TextConverter` is also so small that it cannot be seen.
-
-![image](https://user-images.githubusercontent.com/40767277/176173465-3f2e0409-d432-4d0c-be4b-4e2f1768a59c.png)
+The converters that are actually used thus seem to be the `UTF8TextConverter` and the `ISO88591TextConverter`. To check on that, we can also adjust the node sizes for the edge weights. When doing this, the image spreads more apart. The ISO88591TextConverter is arranged in the middle of the other classes, whereas the UTF8TextConverter hard to even be found.
 
 Thus, we conclude that of the text converters, only the `ISO88591TextConverter` is used and that to a substancial part.
 
