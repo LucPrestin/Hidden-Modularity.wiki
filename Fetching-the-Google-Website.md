@@ -15,9 +15,9 @@ One of the main features of Squeak are its capabilities to access network resour
 
 ## Hypothesis
 
-- The WebClient plays a comparatively small role, as it only needs to create a request object and send it
-- The WebRequest is the central part of this trace. It should encapsulate the request generation, result parsing and so on
-- String parsing should be a big cluster as well
+1. The WebClient plays a comparatively small role, as it only needs to create a request object and send it
+2. The WebRequest is the central part of this trace. It should encapsulate the request generation, result parsing and so on
+3. String parsing should be a big cluster as well
 
 ## Experiment
 
