@@ -16,6 +16,11 @@ We are looking into different ways to analyse the traces for their structure. So
 
 - [Message Graphs](https://github.com/LucPrestin/Hidden-Modularity/wiki/Message-Graphs)
 
+## Used System and Environment
+
+- Squeak version: 6.0alpha-21644-202204190959
+- Platform: Linux-x64
+
 ## Related Work
 
 - The trace debugger is used to trace object communication within Squeak/Smalltalk to gain the data ([https://github.com/hpi-swa-lab/squeak-tracedebugger](https://github.com/hpi-swa-lab/squeak-tracedebugger))
