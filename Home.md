@@ -18,7 +18,7 @@ We are looking into different ways to analyse the traces for their structure. So
 
 ## Used System and Environment
 
-- Squeak version: 6.0alpha-21644-202204190959
+- Squeak version: 6.0-22104-202206021410
 - Platform: Linux-x64
 
 ## Related Work
