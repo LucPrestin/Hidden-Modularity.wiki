@@ -17,4 +17,5 @@
   - [Opening an Object Explorer](https://github.com/LucPrestin/Hidden-Modularity/wiki/Opening-an-Object-Explorer)
   - [Text Editing in a Workspace](https://github.com/LucPrestin/Hidden-Modularity/wiki/Text-Editing-in-a-Workspace)
 - [Spikes](https://github.com/LucPrestin/Hidden-Modularity/wiki/Spikes)
+- [Tooling Ideas](https://github.com/LucPrestin/Hidden-Modularity/wiki/Tooling-Ideas)
 - [Future Work](https://github.com/LucPrestin/Hidden-Modularity/wiki/Future-Work)
