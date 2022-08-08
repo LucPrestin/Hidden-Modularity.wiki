@@ -1,3 +1,7 @@
+## With Content Access
+
+## Without Content Access
+
 ## Scenario description
 
 One of the main features of Squeak are its capabilities to access network resource. Part of it is the `WebClient` class. It offers an interface to make different http request to web resources. We chose to trace an http get request in its construction, postulation and result parsing.
