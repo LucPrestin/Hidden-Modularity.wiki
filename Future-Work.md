@@ -41,7 +41,7 @@ Classes that were often used by the MorphExtension are:
 
 ### Improve the Auto-Completion
 
-The knowledge of who often send which message to whom can also be used to improve the auto-completion.
+The knowledge of who often sent which message to whom can also be used to improve the auto-completion.
 
 For this, we could trace the test suits of each package. If written well, these give a good indicator of all the functionality a package offers. We would then construct a graph whose nodes are classes and the edges the sent and received methods. The edges would be weighted by how many times this method was sent or received. The graph could then be used to give better answers to what is most likely to be used next. 
 
@@ -49,6 +49,11 @@ For example if we have a morph already typed into the workspace, we would then l
 
 ### Improve the Dependency Browser
 
+The knowledge of who often sent which message to whom can also be used to improve the dependency browser.
+
+As with the auto-completion, we would trace each test suite. The graph, however, would be constructed by which class sent any message to another. Which message and how often is irrelevant for this.
+
+The outgoing edges of each node would then be added to the dependencies of the node's class.
 
 ## Pull the Visualization Into Squeak
 
