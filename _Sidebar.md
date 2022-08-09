@@ -7,8 +7,6 @@
 - [Scenarios](Scenarios)
   - [Closing a System Browser with Mouse Events](Closing-a-System-Browser-with-Mouse-Events)
   - [Comparison of Mouse Down Handling Methods](Comparison-of-Mouse-Down-Handling-Methods)
-    - [Event Filter Based Mouse Down Handling](Event-Filter-Based-Mouse-Down-Handling)
-    - [Normal Mouse Down Handling](Normal-Mouse-Down-Handling)
   - [Fetching the Google Website](Fetching-the-Google-Website)
   - [Handling a Division by Zero Exception](Handling-a-Division-by-Zero-Exception)
   - [Layouting a System Browser Window](Layouting-a-System-Browser-Window)
