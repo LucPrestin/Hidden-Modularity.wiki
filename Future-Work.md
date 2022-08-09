@@ -89,3 +89,20 @@ During this project we focused on the communication structure within a trace. We
 
 ## Use Different (Semi- or structured) Data
 
+Ultimately, the goal of this project was to discover structures that cross-cut the static structure (like the inheritance tree). Using dynamic behavior is only one way to do this. In the future, different other data sources could be used as well.
+
+### Authorship
+
+Squeak has an authorship system in which at least an abbreviation, if not the full name, of the author is stored to each code artifact. Thus a metric could be "Which code artifacts were produced by the same author?". 
+
+The assumption here is that the same author has certain interests and would mainly work on these topics. Of course it does not cover one author working on multiple projects, but it could be an easy to implement starting point to get at least a rough idea.
+
+### Git History
+
+To have a finer granularity, we can enrich the authorship information with the git history. The idea here is that code artifacts that were made or changed in the same commit are related to each other.
+
+This metric could also be extended. For example we could look at windows of n commits or windows of a certain difference in the timestamps.
+
+### Tokenized Comments
+
+Most classes and some methods are enriched through comments. These can be used as a metric too.Before bringing in the heavy artillery like NLP, we could also start with the tokenization of comments. Here the idea is to split the comments at word boundaries. Then we can create a histogram of all the words in the comment. Histograms that look similar could indicate a similarity in the underlying classes / methods.
