@@ -1,10 +1,10 @@
 ## Integrate Knowledge Into Squeak
 
-
+The [workflow](Workflow#crossed-system-boundaries) currently has the issue that the gained insights remain here, in the wiki, and do not benefit squeak or its users directly. 
 
 ## Pull the Visualization Into Squeak
 
-As mentioned in the [workflow page](https://github.com/LucPrestin/Hidden-Modularity/wiki/Workflow#crossed-system-boundaries), we have some system borders that we have to cross during the workflow. Especially the border between squeak, where we trace dynamic behavior and d3, where we display the data has major drawbacks:
+As mentioned on the [workflow page](Workflow#crossed-system-boundaries), we have some system borders that we have to cross during the workflow. Especially the border between squeak, where we trace dynamic behavior and d3, where we display the data has major drawbacks:
 
 1. It lengthens the feedback loop
 2. It disconnects the visualization from the data it is based on
@@ -16,9 +16,22 @@ Bringing the visualization back to squeak would allow us to store for each aggre
 ## Use Different Insight Gaining Methods on Dynamic Behavior
 
 During this project we focused on the communication structure within a trace. We could also use some different approaches to get further insights out of the dynamic behavior. Ideas include:
+
+### Statistical Approaches
+
+**Trace Size**
+
+
+
+**Interface usage**
+
 - statistical approaches
   - $| \text{used object's interface} | \over | \text{object's interface} |$
-- utilize the chronology
+
+
+
+### Utilizing the Chronology
+
   - currently we look at the communication only as a whole. It might be interesting to have a look at certain time slices ([#39](https://github.com/LucPrestin/Hidden-Modularity/issues/39))
 
 ## Use Different (Semi- or structured) Data
