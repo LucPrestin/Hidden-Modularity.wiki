@@ -1,6 +1,54 @@
 ## Integrate Knowledge Into Squeak
 
-The [workflow](Workflow#crossed-system-boundaries) currently has the issue that the gained insights remain here, in the wiki, and do not benefit squeak or its users directly. 
+The current [workflow](Workflow#crossed-system-boundaries) has the issue that the gained insights remain here, in the wiki, and do not benefit squeak or its users directly. This problem can be solved in multiple ways. Integration methods in existing systems are listed below. For new tooling ideas, have a look at the respective [wiki page](Tooling-Ideas).
+
+### Class Comments
+
+The first idea would be to utilize the documentation features that squeak already has, namely class comments. We could trace a given test suite and automatically extract information like which classes are close to each other ([#27](https://github.com/LucPrestin/Hidden-Modularity/issues/27)) or which interface methods are used mainly. All these insights could then be molded into a auto-generated section of the respective class comments. 
+
+For the `MorphExtension` class it could look like this:
+```
+MorphExtension provides access to extra instance state that is not required in most simple morphs.
+This allows simple morphs to remain relatively lightweight while still admitting more complex structures as necessary.
+The otherProperties field takes this policy to the extreme of allowing any number of additional named attributes, albeit at a certain cost in speed and space.
+
+--- start hidden-modularity-section ---
+
+According to these scenarios:
+- HMScenarioManager>>windowLayouting
+- HMScenarioManager>>objectExplorerOpening
+- HMScenarioManager>>morphOpening
+- HMScenarioManager>>codeBrowserOpening
+- HMScenarioManager>>codeBrowserClosingWithClickEvent
+
+The mainly used interface of the MorphExtension is (in decreasing order)
+- accessing
+- initialization
+
+Classes that often use the MorphExtension are:
+- RectangleMorph
+- Scrollbar
+- PluggableButtonMorphPlus
+- PluggableSystemWindow
+- PluggableListMorphPlus
+- ...
+
+Classes that were often used by the MorphExtension are:
+- IdentityDictionary
+
+--- end hidden-modularity-section ---
+```
+
+### Improve the Auto-Completion
+
+The knowledge of who often send which message to whom can also be used to improve the auto-completion.
+
+For this, we could trace the test suits of each package. If written well, these give a good indicator of all the functionality a package offers. We would then construct a graph whose nodes are classes and the edges the sent and received methods. The edges would be weighted by how many times this method was sent or received. The graph could then be used to give better answers to what is most likely to be used next. 
+
+For example if we have a morph already typed into the workspace, we would then look at all outgoing edges of the morph class, rank them by edge weight and display the first n in the auto-completion.
+
+### Improve the Dependency Browser
+
 
 ## Pull the Visualization Into Squeak
 
