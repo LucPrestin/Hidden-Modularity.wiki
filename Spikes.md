@@ -1,8 +1,6 @@
 ## Force Simulation in Squeak
 
-### Question
-
-As described in issue [#36](https://github.com/LucPrestin/Hidden-Modularity/issues/36), the current [workflow](Workflow) is not yet optimal due to system boundaries that we encounter. Specifically, we have two issues that should be addressed:
+As described in issue [#36](https://github.com/LucPrestin/Hidden-Modularity/issues/36), the current [workflow](Workflow) is not yet optimal due to system boundaries that we encounter. Specifically, we have three issues that should be addressed:
 
 1. the feedback loop is longer than usual in a live-programming system, too long.
 2. because we load d3-force over a CDN we are dependent on an internet connection
@@ -36,15 +34,24 @@ The issue was put on hold for the time being.
 
 ## Tracing an Image Startup
 
+As described in issue [#37](https://github.com/LucPrestin/Hidden-Modularity/issues/37), an image boot would be an interesting scenario to trace. However, this could prove to be more difficult than expected, as we have only ever traced small to medium sized scenarios. The start of a new image, though, is something very large, with many objects and classes involved.
 
+So the question is, is it performance-wise feasible to trace an image boot at all?
 
 ### Approach
 
+To investigate this, we need data from experts on two fields:
 
+1. Ask [@**LeonMatthes**](https://github.com/LeonMatthes) about how we could start an image from within an image as that is his current projekt
+2. Compare that information to how long it takes to trace the medium-sized scenarios
+3. If question 2 suggests that it is feasible, do it.
 
 ### Evaluation
 
+According to [@**LeonMatthes**](https://github.com/LeonMatthes), an image boot from within an image takes approximately 30 seconds on his machine. Since his machine has more processing power than the one we are using, an image boot will also take at least about 30 seconds, if not longer.
 
+Now we compare this with opening a `SystemBrowser`. On our machine, there is no time delay from human perception when opening normally via a workspace. However, if we trace this scenario with the TraceDebugger, it takes 15 minutes. Even if we assume as a basis of calculation that it normally takes one second to open a `SystemBrowser`, we would therefore expect $15min \times {30sec \over 1sec} = 450min$, assuming there is enough memory for the TraceDebugger to work as usual.
 
 ### Conclusion
 
+An image boot is too big of a scenario to be traced with the resources we currently have. Our time will probably be spend better tracing more small to medium sized scenarios
