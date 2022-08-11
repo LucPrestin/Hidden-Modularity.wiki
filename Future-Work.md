@@ -80,7 +80,7 @@ Another metric could be the size of the result of the traces. This would make le
 
 ### Utilizing the Chronology
 
-  - currently we look at the communication only as a whole. It might be interesting to have a look at certain time slices ([#39](https://github.com/LucPrestin/Hidden-Modularity/issues/39))
+At the moment we are only looking at the communication as a whole. It might also be interesting to look at a trace within certain time slices and compare them with each other ([#39](https://github.com/LucPrestin/Hidden-Modularity/issues/39)).
 
 ## Use Different (Semi- or structured) Data
 
