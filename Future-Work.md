@@ -72,16 +72,11 @@ During this project we focused on the communication structure within a trace. We
 
 ### Statistical Approaches
 
-**Trace Size**
+The idea here is to extract key indicators of the system from the traces. 
 
+For example, we could calculate for each class how big the proportion of each part of the interface (the method categories) is compared to the total interface. This could be used to make statements such as "The main use case of this class is to compare strings". 
 
-
-**Interface usage**
-
-- statistical approaches
-  - $| \text{used object's interface} | \over | \text{object's interface} |$
-
-
+Another metric could be the size of the result of the traces. This would make less of a statement about squeak and more about the specific scenarios. Particularly large traces can (but do not have to) indicate a more complex scenario.
 
 ### Utilizing the Chronology
 
