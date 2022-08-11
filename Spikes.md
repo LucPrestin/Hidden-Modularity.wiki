@@ -54,4 +54,4 @@ Now we compare this with opening a `SystemBrowser`. On our machine, there is no 
 
 ### Conclusion
 
-An image boot is too big of a scenario to be traced with the resources we currently have. Our time will probably be spend better tracing more small to medium sized scenarios
+An image boot is too big of a scenario to be traced with the resources we currently have. Our time is probably better spent tracing more small to medium sized scenarios.
