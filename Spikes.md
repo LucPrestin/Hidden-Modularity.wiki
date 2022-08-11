@@ -1,6 +1,6 @@
 ## Force Simulation in Squeak
 
-### Question of the spike
+### Question
 
 As described in issue [#36](https://github.com/LucPrestin/Hidden-Modularity/issues/36), the current [workflow](Workflow) is not yet optimal due to system boundaries that we encounter. Specifically, we have two issues that should be addressed:
 
