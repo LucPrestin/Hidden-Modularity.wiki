@@ -14,9 +14,9 @@ So the question is, can we port the visualization to Squeak while remodeling the
 
 Currently we use [d3-force](https://github.com/d3/d3-force) for the layouting and visualization of the graph. The source code is open source and licensed under ISC License. So we could reimplement the code in Smalltalk.
 
-The simulation would work with the reimplemented source code, the visualization would work with Morphic, because we only have to draw some circles, texts and lines.
+The simulation would use the reimplemented d3-force source code. The visualization would be based on Morphic.
 
-For the way back to the data, we could replace the `idExtractionBlock` when parsing the trace so that we create an object for each extracted id that holds a reference to all objects that got that id. The graph node would then be based on that created object and thus allow us to access the base data of each node. 
+For the way back to the data, we could model the `idExtractionBlock` in a way that when parsing the trace, we create an object for each extracted id that holds a reference to all objects that got that id. The graph node would then be based on that intermediary object and thus allow us to access the base data of each node. 
 
 ### Evaluation
 
