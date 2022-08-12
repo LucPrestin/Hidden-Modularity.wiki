@@ -9,3 +9,5 @@ The senders and receivers are used to calculate the edges between the nodes. Thi
 **Example**:
 
 <img src="https://user-images.githubusercontent.com/40767277/184377518-67884bda-b076-4efe-bb68-22e21f4a7a6f.png" height=400px>
+
+The example is taken from the scenario [Opening a Morph in the World](Opening-a-Morph-in-the-World).
