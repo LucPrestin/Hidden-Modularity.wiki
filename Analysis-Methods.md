@@ -1,6 +1,6 @@
 ## Workflow
 
-All statistics and visualizations are meaningless if the process of how the data was gained and evaluated is not known. Therefore, please have a look at the dedicated [workflow page](Workflow) that explains how we tackled the [research goal](#research-goal).
+All statistics and visualizations are meaningless if the process of how the data was gained and evaluated is not known. Therefore, please have a look at the dedicated [workflow page](Workflow) that explains how we tackled the [research goal](Home#research-goal).
 
 ## Graphs and Visualizing Them
 
