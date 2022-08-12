@@ -24,3 +24,5 @@ There are currently three different graphs implemented with three different mapp
 - [Communicator Graphs](Communicator-Graph)
 - [Communicator Method Category Graphs](Communicator-Method-Category-Graph)
 - [Method Category Graphs](Method-Category-Graph)
+
+The `HMTraceParser` allows for swapping the calculation of all four visualization parameters. This way a new type of graph can be easily added to the existing ones.
