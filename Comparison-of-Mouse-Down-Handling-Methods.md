@@ -1,3 +1,23 @@
+## Description
+
+
+
+## Code
+
+
+
+## Hypotheses
+
+
+
+## Evaluation
+
+
+
+## Further insights (optionally)
+
+---
+
 ## Normal Mouse Down Handling
 
 ## Mouse Down Handling Using Event Filters
