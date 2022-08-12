@@ -24,3 +24,5 @@ There are currently three different graphs implemented with three different mapp
 - [Communicator Graphs](Communicator-Graph)
 - [Communicator Method Category Graphs](Communicator-Method-Category-Graph)
 - [Method Category Graphs](Method-Category-Graph)
+
+In general, for all graphs, if aggregation would cause there to be $n$ edges between two nodes, they are merged into one edge with edge weight $n$.
