@@ -1,5 +1,3 @@
-## Workflow
-
 The workflow we followed has five steps:
 
 ![image](https://user-images.githubusercontent.com/40767277/183485651-dc688463-d444-4368-80c6-8aa0edcf350c.png)
