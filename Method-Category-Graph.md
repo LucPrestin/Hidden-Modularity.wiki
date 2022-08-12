@@ -1,3 +1,1 @@
-TODO: update
-
-Message Category Graphs are similar to the normal [message graphs](https://github.com/LucPrestin/Hidden-Modularity/wiki/Message-Graphs) in that regard, that they look at which classes communicate with whom. The difference lies within the granularity of the nodes. While the message graph uses the classes, the message category graphs use a node for each category used for each class in the trace.
+tbd
