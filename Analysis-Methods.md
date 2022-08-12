@@ -1,5 +1,7 @@
 ## Workflow
 
+All statistics and visualizations are meaningless if the process of how the data was gained and evaluated is not known. Therefore, please have a look at the dedicated [workflow page](Workflow) that explains how we tackled the [research goal](#research-goal).
+
 ## Graphs and Visualizing Them
 
 As described in the workflow, we extract a series of communication-based graphs to visualize the traces. The difference between the graphs is how the mapping between the traces and the graph parameters was designed. The `HMTraceParser` allows for swapping the calculation method of all visualization parameters. This way a new type of graph can be easily added to the existing ones.
