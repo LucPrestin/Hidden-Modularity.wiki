@@ -1,17 +1,34 @@
-As said in the research goal, we aim to explore and document the main features of squeak, namely:
+As said in the [research goal](#research-goal), we aim to explore and document the main features of squeak, namely:
 
-- User Input
+- Event handling
+- Exception handling
 - Graphics Output
 - Network Access
-- Exception handling
-- Event handling
+- User Input
 
-However, these areas are quite broad so they need to be broken down to specific scenarios. These scenarios (and their category) are:
+---
 
-- [Division by Zero](https://github.com/LucPrestin/Hidden-Modularity/wiki/Division-by-Zero) (Exception Handling)
-- [Opening a Morph in the World](https://github.com/LucPrestin/Hidden-Modularity/wiki/Opening-a-Morph-in-the-World) (Graphics Output)
-- [Fetching the Google Website](https://github.com/LucPrestin/Hidden-Modularity/wiki/Fetching-the-Google-Website) (Network Access)
-- [Opening a Code Browser](https://github.com/LucPrestin/Hidden-Modularity/wiki/Opening-a-Code-Browser) (Graphics Output)
-- [Opening an Object Explorer](https://github.com/LucPrestin/Hidden-Modularity/wiki/Opening-an-Object-Explorer) (Graphics Output)
+However, these features are too general so they need to be broken down to specific scenarios. These scenarios (and their categories) are:
 
-The linked detail pages elaborate on how each scenario was performed and what insight could be gained. Further ideas can be seen on the [issue page](https://github.com/LucPrestin/Hidden-Modularity/issues?q=is%3Aissue+is%3Aopen+label%3A%22Hidden+Module%22).
+- [Closing a System Browser with Mouse Events](Closing-a-System-Browser-with-Mouse-Events) - Event Handling
+- [Fetching the Google Website](Fetching-the-Google-Website) - Network Access
+- [Handling a Division by Zero Exception](Handling-a-Division-by-Zero-Exception) - Exception Handling
+- [Layouting a System Browser Window](Layouting-a-System-Browser-Window) - Graphics Output
+- [Opening a Morph in the World](Opening-a-Morph-in-the-World) - Graphics Output
+- [Opening a System Browser via Workspace](Opening-a-System-Browser-via-Workspace) - Graphics Output
+- [Opening an Object Explorer](Opening-an-Object-Explorer) - Graphics Output
+
+Scenarios that we wanted to investigate but did not manage yet are:
+
+- [Comparison of Mouse Down Handling Methods](Comparison-of-Mouse-Down-Handling-Methods) - Event Handling
+- [Text Editing in a Workspace](Text-Editing-in-a-Workspace) - User Input
+
+---
+
+For each of these scenarios there is an extra page evaluating the scenario according to our [workflow](Workflow). They consist of the following points:
+
+- Scenario description
+- Scenario code
+- Hypotheses
+- Evaluation of the hypotheses
+- Further insights we gained (optionally)
