@@ -1,25 +1,25 @@
-Der Communicator Graph benutzt das folgende Mapping zwischen den Daten des Traces und den visuellen Parametern:
+The Communicator Graph uses the following mapping between the trace data and the visualization parameters:
 
 <img src="https://user-images.githubusercontent.com/40767277/184371064-3a83c8d8-1a34-4b31-b933-8c3c65ca5832.png" height=300px>
 
-Die kommunizierenden Objekte werden ihrer Klasse zugeordnet. Für jede Klasse wird ein Knoten mit entsprechendem **Label** erstellt. Über die **Farbe** wird die Zugehörigkeit der Klasse der kommunizierenden Objekte zu einem Package dargestellt. 
+The communicating objects are aggregated to their class. For each class a node with corresponding **label** is created. The **color** is used to show the communicating objects' class membership to a package. 
 
-Die Sender und Receiver werden genutzt, um die Kanten zwischen den Knoten zu berechnen. Das wirkt sich dann indirekt auf die Größe und Entfernung der Knoten aus. Die **Größe** der Knoten wird über die Anzahl der ein- und ausgehenden Kanten berechnet. Die **Distanz** auf Basis der Kantengewichte. Grundsätzlich stoßen sich alle Knoten ab. Diejenigen Knoten mit einer Kante dazwischen werden jedoch mit einer Kraft in höhe des Kantengewichts aneinandergezogen.
+The senders and receivers are used to calculate the edges between the nodes. This then indirectly affects the size and distance of the nodes. The **size** of the nodes is calculated using the number of incoming and outgoing edges. The **distance** is based on the edge weights. In general, all nodes repel each other. However, those nodes with an edge between them are pulled together with a force equal to the edge weight.
 
-**Beispiel**:
+**Example**:
 
 <img src="https://user-images.githubusercontent.com/40767277/184377518-67884bda-b076-4efe-bb68-22e21f4a7a6f.png" height=400px>
 
-Das Beispiel ist dem Szenario [Opening a Morph in the World](Opening-a-Morph-in-the-World) entnommen. Beteiligt sind u.A. der Morph selbst, zugeordnet dem Morph-Knoten, sowie Objekte der Rectangle-Klasse, die wiederum Punkte benutzen, den entsprechenden Klassen zugeordnet. 
+The example is taken from the scenario [Opening a Morph in the World](Opening-a-Morph-in-the-World). Involved are, among others, the morph itself, assigned to the morph node, and objects of the Rectangle class, which in turn use points, assigned to the corresponding classes. 
 
-`Morph`, `MorphExtension`, `BorderStyle` usw. haben die gleiche Farbe, weil sie alle dem `Morphc` package angehören. Genauso sind `Rectangle` und `Point` aus dem gleichen package: `Graphics`.
+`Morph`, `MorphExtension`, `BorderStyle` etc. have the same color, because they all belong to the `Morphic` package. Likewise, `Rectangle` and `Point` are from the same package: `Graphics`.
 
-Dabei gehen die meisten Nachrichten von Objekten der `Rectangle` Klasse aus, bzw. werden zu ihnen geschickt. Erkennbar daran, dass es der größte Knoten ist.
+Most messages are sent to or from objects of the `Rectangle` class. This can be seen by the size of the node.
 
-Bei der Interpretation der Distanz muss man etwas vorsichtig sein. Nur weil zwei Knoten nebeneinander sind, heißt es nicht, dass es auch Nachrichten dazwischen gab. Umgekehrt heißt eine weite Entferunung auch nicht unbedingt, dass es meine Nachricht gab. Gerade bei kleinen oder stark verknüpften Graphen kann es passieren, dass das Layouting das nicht immer für alle Knoten beachten kann. Das ist erkennbar, wenn wir uns von dem Beispiel einmal die Kanten einzeichnen lassen:
+When interpreting the distance one has to be careful. Just because two nodes are next to each other does not mean that there were messages between them. Conversely, a long distance does not necessarily mean that there was a message. Especially for small or strongly connected graphs, the layouting may not always be able to respect this for all nodes. This can be seen if we draw the edges of the example:
 
 <img src="https://user-images.githubusercontent.com/40767277/184379988-32ac4fd1-5c7b-4415-9854-75896f0c3134.png" height=400px>
 
-`Color` ist beispielsweise direkt neben `Error` und `ExceptionSet` angesiedelt, hat aber keine Kante dorthin. Die Einzige Verbindung ist zum Morph. `PasteUpMorph` und `Morph` sind recht weit voneinander entfernt, haben jedoch eine direkte Kante zueinander.
+For example, `Color` is located right next to `Error` and `ExceptionSet`, but has no edge to it. The only edge is to the morph. `PasteUpMorph` and `Morph` are quite far from each other, but have a direct edge to each other.
 
-Dennoch kann und dieser Graph helfen, Cluster von zusammenarbeitenden Klassen zu erkennen. Ein Beispiel hier wäre das Szenario [Fetching the Google Website](Fetching-the-Google-Website).
+Nevertheless, and this graph can help to detect clusters of cooperating classes. An example here would be the scenario [Fetching the Google Website](Fetching-the-Google-Website).
