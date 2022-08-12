@@ -1,4 +1,4 @@
-As said in the [research goal](#research-goal), we aim to explore and document the main features of squeak, namely:
+As said in the [research goal](Home#research-goal), we aim to explore and document the main features of squeak, namely:
 
 - Event handling
 - Exception handling
