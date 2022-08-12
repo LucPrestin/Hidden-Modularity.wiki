@@ -2,7 +2,7 @@
 
 ## Graphs and Visualizing Them
 
-As described in the workflow, we extract a series of communication-based graphs to visualize the traces. The difference between the graphs is how the mapping between the traces and the graph parameters was designed.
+As described in the workflow, we extract a series of communication-based graphs to visualize the traces. The difference between the graphs is how the mapping between the traces and the graph parameters was designed. The `HMTraceParser` allows for swapping the calculation method of all visualization parameters. This way a new type of graph can be easily added to the existing ones.
 
 At the **trace level**, we have the following data points:
 
@@ -24,5 +24,3 @@ There are currently three different graphs implemented with three different mapp
 - [Communicator Graphs](Communicator-Graph)
 - [Communicator Method Category Graphs](Communicator-Method-Category-Graph)
 - [Method Category Graphs](Method-Category-Graph)
-
-The `HMTraceParser` allows for swapping the calculation of all four visualization parameters. This way a new type of graph can be easily added to the existing ones.
