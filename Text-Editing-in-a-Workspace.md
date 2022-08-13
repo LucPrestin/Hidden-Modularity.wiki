@@ -8,7 +8,9 @@ Question: are all the objects in the interaction the same and get reused or are 
 
 ## Code
 
-<tbd, probably needs a new type of graph to see the specific instances>
+tbd
+
+probably needs a new type of graph to see the specific instances
 
 ## Hypotheses
 
@@ -18,8 +20,8 @@ Question: are all the objects in the interaction the same and get reused or are 
 
 ## Evaluation
 
-<tbd>
+tbd
 
 ## Further insights (optionally)
 
-<tbd>
+tbd
