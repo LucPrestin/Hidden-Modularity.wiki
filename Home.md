@@ -18,7 +18,13 @@ A more detailed description of the analysis methods can be found [here](Analysis
 4. Extract and visualize information from the trace
 5. Document the insights gained
 
-A list of features examined and scenarios traced can be found [here](Scenarios).
+A list of features examined and scenarios traced can be found [here](Scenarios). On that page we also describe what is part of the analysis. Roughly speaking, for each scenario we document the following points:
+
+1. Scenario description
+2. Scneario code
+3. Hypotheses of what we'd expect to see in the visualizations
+4. Evaluation of the hypotheses
+5. Further insights we gained unexpectedly (optional)
 
 ## Used System and Environment
 
