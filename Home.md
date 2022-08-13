@@ -1,4 +1,4 @@
-Welcome to the Hidden-Modularity wiki! Here, we document the gained insights and further information on the project. This page displays the information of the readme again. Please also have a look at further readings in the sidebar.
+Welcome to the Hidden-Modularity wiki! Here, we document the gained insights and further information on the project. Please also have a look at further readings in the sidebar.
 
 ## Background
 
@@ -8,13 +8,17 @@ Objects and the messages they send to each other are the basis of any object-ori
 
 This project aims at exploring and documenting the main features of Squeak/Smalltalk regarding the communication structure. Furthermore, we want to reveal the modular structure that cross cuts the static structure such as the inheritance tree or protocol definitions. This information is then used to sketch new ideas for new exploratory programming tools.
 
-The examined parts can be found at the [entry point wiki page](https://github.com/LucPrestin/Hidden-Modularity/wiki/Entry-Points).
-
 ## Methods
 
-We are looking into different ways to analyse the traces for their structure. So far we used the following methods:
+A more detailed description of the analysis methods can be found [here](Analysis-Methods). Roughly speaking, the workflow consists of five steps:
 
-- [Message Graphs](https://github.com/LucPrestin/Hidden-Modularity/wiki/Message-Graphs)
+1. Choose a feature
+2. Define a scenario that describes an aspect of the feature
+3. Trace the scenario
+4. Extract and visualize information from the trace
+5. Document the insights gained
+
+A list of features examined and scenarios traced can be found [here](Scenarios).
 
 ## Used System and Environment
 
