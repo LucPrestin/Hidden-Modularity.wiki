@@ -88,6 +88,10 @@ We assume that the response's body gets lazily parsed at access. Therefore Class
 
 ### Evaluation
 
+The layouted graph now looks like this (node size adjusted by incoming and outgoing edges):
 
+![image](https://user-images.githubusercontent.com/40767277/184551962-2adf637f-3284-4e9d-b6f3-c74d453766a2.png)
+
+The change in layout suggests that there actually is a difference between the two scenarios. But all the `TextConverter` classes are still here, probably because at least the header needs to be parsed anyways. Just from looking at the bubble sizes, we cannot say whether the `TextConverters` are used more or less. Here, a way to substract the two graphs and compare the difference would be handy. For an idea on how to achieve this, have a look at issue [#62](https://github.com/LucPrestin/Hidden-Modularity/issues/62).
 
 ### Further insights (optionally)
