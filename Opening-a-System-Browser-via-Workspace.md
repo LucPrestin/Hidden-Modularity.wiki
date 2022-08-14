@@ -4,7 +4,9 @@
 
 ## Code
 
-
+```smalltalk
+^ TDBCursor traceForBlock: [SystemBrowser defaultOpenBrowser]
+```
 
 ## Hypotheses
 
