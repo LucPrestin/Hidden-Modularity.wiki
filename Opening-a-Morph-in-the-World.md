@@ -4,7 +4,9 @@
 
 ## Code
 
-
+```smalltalk
+^ TDBCursor traceForBlock: [Morph new openInWorld]
+```
 
 ## Hypotheses
 
