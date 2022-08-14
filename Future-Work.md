@@ -25,7 +25,7 @@ The mainly used interface of the MorphExtension is (in decreasing order)
 - accessing
 - initialization
 
-Classes that often use the MorphExtension are:
+Classes that often use the MorphExtension are (in decreasing order):
 - RectangleMorph
 - Scrollbar
 - PluggableButtonMorphPlus
@@ -33,7 +33,7 @@ Classes that often use the MorphExtension are:
 - PluggableListMorphPlus
 - ...
 
-Classes that were often used by the MorphExtension are:
+Classes that were often used by the MorphExtension are (in decreasing order):
 - IdentityDictionary
 
 --- end hidden-modularity section ---
