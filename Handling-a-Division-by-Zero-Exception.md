@@ -12,28 +12,28 @@ Handling exceptions is an essential part of robust programming. At the same time
 
 ## Hypotheses
 
-- Das Handling von Division durch null ist recht stark eingegrenzt in den Kontext von Zahlen. Entsprechend erwarten wir wenig beteiligte Klassen. Vor allem die Exception selbst, den Methoden Context, der zur Nachverfolgung verwendet werden dürfte und die Zahlen selbst
-- `on:do:` setzt einen Marker auf dem Stack, um zu wissen, ob eine Exception schon abgehandelt wurde. Das sollte im Trace auch erkennbar sein.
+- The handling of division by zero is quite strongly confined to the context of numbers. Accordingly, we expect few involved classes. Most notably, the exception itself, the method context likely to be used for tracking, and the numbers themselves.
+- `on:do:` sets a marker on the stack to know whether an exception has already been handled. This should also be visible in the trace.
 
 ## Evaluation
 
 | ![image](https://user-images.githubusercontent.com/40767277/184553078-8ec84058-347f-4cd3-aa4b-e63b65c84afe.png) | ![image](https://user-images.githubusercontent.com/40767277/184553093-b8f6c1ed-c9f7-4b81-b94a-e5daca901533.png) |
 | :---: | :---: |
-| Knotengröße auf Basis der eingehenden und ausgehenden Kanten | Knotengröße zusätzlich unter Betrachtung der Kantengewichte |
+| Node size based on incoming and outgoing edges | Node size additionally under consideration of edge weights |
 
-### Hypothese 1: beteiligte Klassen
+### Hypothesis 1: classes involved
 
-Im Groben scheint die Hypothese gestimmt zu haben. Es handelt sich um ein wenige beteiligte Klassen, wobei die größten zum Kontrollfluss der Exception gehören oder Zahlen sind. Unerwartet ist das `UndefinedObject` hier. 
+Broadly speaking, the hypothesis seems to be correct. There are a few classes involved, the largest of which belong to the exception control flow or are numbers. Unexpected is the `UndefinedObject` here. 
 
 ### Hypothese 2: Stack Marker
 
-Hier ist keine sinnvolle Aussage aufgrund des Communicator Graph traffbar. Es gibt zumindest keine Explizite Klasse, die den Zugriff zum Stack kapselt. Einen detaillierteren Eindruck dafür könnte man über den [Communicator Method Category Graph]() bekommen:
+No meaningful statement can be made here based on the [Communicator Graph](Communicator-Graph). It has no explicit class that encapsulates the access to the stack. We could get a more detailed impression of this via the [Communicator Method Category Graph](Communicator-Method-Category-Graph):
 
 | ![image](https://user-images.githubusercontent.com/40767277/184553078-8ec84058-347f-4cd3-aa4b-e63b65c84afe.png) | ![image](https://user-images.githubusercontent.com/40767277/184553291-903c07f7-4002-4284-8c7c-0467b9d0519b.png) |
 |:---:|:---:|
 |Communicator Graph|Communicator Method Category Graph|
 
-Hier gibt es unter Anderem die Kategorie `Context: private-exceptions`. Wenn wir uns dort einmal in Squeak umschauen, finden wir die Methode `Context>>handleSignal:` mit folgendem Inhalt:
+Among other things, there is a category `Context: private-exceptions`. If we have a look over in Squeak we will find the method `Context>>handleSignal:` with the following content:
 
 ```smalltalk
 handleSignal: exception
@@ -48,8 +48,8 @@ handleSignal: exception
 	self return: val  "return from self if not otherwise directed in handle block"
 ```
 
-Hier kommen die Teile zusammen. Zum Einen deutet der Methodenkommentar darauf hin, dass es sich speziell um eine Methode für `on:do:` handelt, was das ist, wonach wir gesucht haben. Der nächste Kommentar markiert dann eine Primitive, die einen Marker setzt. Hier könnte es sich um den gesuchten Marker handeln.
+This is where the pieces come together. First, the method comment indicates that it is specifically a method for `on:do:`, which is what we were looking for. Then the next comment marks a primitive that sets a marker. This could be the marker we are looking for.
 
-Auch wenn wir den Marker nicht direkt sehen konnten, hat uns der Communicator Method Category Graph dennoch auf die richtige Spur gebracht.
+Even though we couldn't see the marker directly, the Communicator Method Category Graph still put us on the right track.
 
 ## Further insights (optionally)
