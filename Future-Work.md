@@ -100,4 +100,4 @@ This metric could also be extended. For example we could look at windows of n co
 
 ### Tokenized Comments
 
-Most classes and some methods are enriched through comments. These can be used as a metric too.Before bringing in the heavy artillery like NLP, we could also start with the tokenization of comments. Here the idea is to split the comments at word boundaries. Then we can create a histogram of all the words in the comment. Histograms that look similar could indicate a similarity in the underlying classes / methods.
+Most classes and some methods are enriched through comments. These can be used as a metric too. Before bringing in the heavy artillery like NLP, we could also start with the tokenization of comments. Here the idea is to split the comments at word boundaries. Then we can create a histogram of all the words in the comment. Histograms that look similar could indicate a similarity in the underlying classes / methods.
