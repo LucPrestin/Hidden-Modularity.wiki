@@ -1,73 +1,41 @@
 ## Description
 
-
-
-## Code
-
-
-
-## Hypotheses
-
-
-
-## Evaluation
-
-
-
-## Further insights (optionally)
+One of the main features of Squeak are its capabilities to access network resource. Part of it is the `WebClient` class. It offers an interface to make different http request to web resources. We chose to trace an http get request in its construction, postulation and result parsing. Here we have examined two different manifestations. On the one hand, we simply make the request and receive the response. On the other hand, we also access the content of the response.
 
 ---
 
-## With Content Access
+## Fetching With Content Access
 
-## Without Content Access
-
-## Scenario description
-
-One of the main features of Squeak are its capabilities to access network resource. Part of it is the `WebClient` class. It offers an interface to make different http request to web resources. We chose to trace an http get request in its construction, postulation and result parsing.
-
-## Approach
-
-1. Trace a http get request
-2. Use the HMTraceParser to extract message graphs
-   - Extract the communication graph on class granularity to get a sense for participating classes
-   - Extract the communication method category graph to get a sense for which interfaces of which classes is used in the communication
-   - Extract the method category graph to get a sense for which interfaces are used 
-3. Visualize all graphs with a force simulation
-4. Try to verify and falsify the hypothesis based on the graphs
-5. See what other insights we can get
-
-## Hypothesis
-
-1. The WebClient plays a comparatively small role, as it only needs to create a request object and send it
-2. The WebRequest is the central part of this trace. It should encapsulate the request generation, result parsing and so on
-3. String parsing should be a big cluster as well
-
-## Experiment
-
-**Code to trace**:
+### Code
 
 ```SmallTalk
 (WebClient httpGet: 'https://google.com') content
 ```
 
-## Results
+### Hypotheses
+
+1. The WebClient plays a comparatively small role, as it only needs to create a request object and send it
+2. The WebRequest is the central part of this trace. It should encapsulate the request generation, result parsing and so on
+3. String parsing should be a big cluster as well
+
+### Evaluation
+
 
 ### Graphs
 
 #### Communication Graphs
 
-| ![image](https://user-images.githubusercontent.com/40767277/177262095-1fd58499-0832-40df-a9fd-5d61c0d7bfb4.png) | ![image](https://user-images.githubusercontent.com/40767277/177262353-46695466-0d3c-42b7-a27c-91ddb45c5535.png) |
+| ![image](https://user-images.githubusercontent.com/40767277/184551563-61fe4213-1fa8-466a-a8c3-c41dd7b363a8.png) | ![image](https://user-images.githubusercontent.com/40767277/184551583-ac91bf62-f155-41b6-b46a-4693365126ab.png)|
 |:---:|:---:|
 | node size equal for all nodes  | node size calculated by amount of incoming and outgoing edges |
-|  ![image](https://user-images.githubusercontent.com/40767277/177262188-83218ec6-d025-4074-a844-88e6bdd3cb7a.png) | ![image](https://user-images.githubusercontent.com/40767277/177262263-1847d017-c74b-4237-a359-4865ede9d1a8.png)  |
+| ![image](https://user-images.githubusercontent.com/40767277/184551718-31ae0364-c976-412b-a5f4-427ac1d050c2.png) |![image](https://user-images.githubusercontent.com/40767277/184551686-6d26c9da-f072-433b-bdb6-eecb315cd70e.png)|
 | node size calculated by amount of incoming edges  | node size calculated by amount of outgoing edges  |
 
 ### Hypothesis 1: The WebClient plays a small role
 
 For this, we can have a look at the graph with node sized adjusted by the amount of incoming and outgoing edges. 
 
-| ![image](https://user-images.githubusercontent.com/40767277/177266619-098b8725-2f36-4255-96b2-82694645e74e.png) | ![image](https://user-images.githubusercontent.com/40767277/177266747-91099dd7-abcc-43b6-aa05-3fc26c0fca62.png) | ![image](https://user-images.githubusercontent.com/40767277/177267268-c84913ba-3467-4110-bce1-3bd8903a4e73.png) |
+| ![image](https://user-images.githubusercontent.com/40767277/184551747-aa3c2e03-11c1-461b-ac5c-e3c2520910f2.png) | ![image](https://user-images.githubusercontent.com/40767277/184551805-e98db218-e636-46f9-be7b-0b3c8266c236.png) | ![image](https://user-images.githubusercontent.com/40767277/184551890-4859fdc9-206b-46bf-b133-3a463586a8ff.png) |
 |:---:|:---:|:---:|
 | Incoming Edges | Outgoing Edges | Incoming and Outgoing Edges |
 
@@ -77,7 +45,7 @@ Interestingly, the WebClient seems to be as big as the WebResponse and bigger th
 
 For this, we can haave a look at the graph with node sized adjusted by the amount of incoming and outgoing edges.
 
-| ![image](https://user-images.githubusercontent.com/40767277/177266619-098b8725-2f36-4255-96b2-82694645e74e.png) | ![image](https://user-images.githubusercontent.com/40767277/177266747-91099dd7-abcc-43b6-aa05-3fc26c0fca62.png) | ![image](https://user-images.githubusercontent.com/40767277/177267268-c84913ba-3467-4110-bce1-3bd8903a4e73.png) |
+| ![image](https://user-images.githubusercontent.com/40767277/184551747-aa3c2e03-11c1-461b-ac5c-e3c2520910f2.png) | ![image](https://user-images.githubusercontent.com/40767277/184551805-e98db218-e636-46f9-be7b-0b3c8266c236.png) | ![image](https://user-images.githubusercontent.com/40767277/184551890-4859fdc9-206b-46bf-b133-3a463586a8ff.png) |
 |:---:|:---:|:---:|
 | Incoming Edges | Outgoing Edges | Incoming and Outgoing Edges |
 
@@ -89,7 +57,7 @@ An explanation for why the WebRequest is smaller than the WebResponse is that th
 
 From the general graph above, we can see that many different Text converters are part of the communication. But it does not show, how much they actually communicate. For this, we can use a graph that calculates the node sizes by incoming, outgoing, or both kind of edges.
 
-| ![image](https://user-images.githubusercontent.com/40767277/177262697-e4fe76d9-5590-4c8f-b3fc-5b7de46059d3.png)  | ![image](https://user-images.githubusercontent.com/40767277/177262805-00edf8a4-fa7a-49bb-911c-af80b1cc9a7e.png)  | ![image](https://user-images.githubusercontent.com/40767277/177262895-978ef353-7570-4cc9-bbd0-882ed88ca50f.png)  |
+| ![image](https://user-images.githubusercontent.com/40767277/184551777-ebe5ebbf-f843-4f56-8939-9ed3386a1786.png)  | ![image](https://user-images.githubusercontent.com/40767277/184551940-41776227-a699-4f97-925b-4db8dd12fd5e.png) | ![image](https://user-images.githubusercontent.com/40767277/184551924-cb439c41-c22b-438d-816a-1dfdcb1bb28d.png)  |
 |:---:|:---:|:---:|
 | Incoming Edges  |  Outgoing Edges | Incoming and Outgoing Edges  |
 
@@ -101,4 +69,25 @@ The converters that are actually used thus seem to be the `UTF8TextConverter` an
 
 Thus, we conclude that of the text converters, only the `ISO88591TextConverter` is used and that to a substancial part.
 
-## Conclusion
+
+### Further insights (optionally)
+
+---
+
+## Fetching Without Content Access
+
+### Code
+
+```SmallTalk
+(WebClient httpGet: 'https://google.com')
+```
+
+### Hypotheses
+
+We assume that the response's body gets lazily parsed at access. Therefore Classes that to string parsing should be less relevant than in the other manifestation. The rest should be about the same.
+
+### Evaluation
+
+
+
+### Further insights (optionally)
