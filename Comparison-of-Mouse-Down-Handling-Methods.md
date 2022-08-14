@@ -1,6 +1,6 @@
 ## Description
 
-This is the skeleton for issue [9](https://github.com/LucPrestin/Hidden-Modularity/issues/9)
+This is the skeleton for issue [9](https://github.com/LucPrestin/Hidden-Modularity/issues/9).
 
 There are two ways to implement event handling in squeak. On the one hand, event filters can be used. On the other, we can use bubble-up and trickle-down mechanisms.
 
