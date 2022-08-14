@@ -1,5 +1,7 @@
 ## Description
 
+This is the skeleton for issue [15](https://github.com/LucPrestin/Hidden-Modularity/issues/15).
+
 A text editor, such as a workspace, consists of many different parts. For example, we have the `TextMorph`, `TextEditor` and `Paragraph`. This scenario aims to investigate the interaction of the different parts.
 
 The procedure would be something like this: we create a new workspace. Then we simulate interactions with the workspace. Typing and resizing the window would be two possible ones. During the interactions we trace the workspace.
