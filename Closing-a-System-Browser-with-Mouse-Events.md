@@ -1,6 +1,8 @@
 ## Description
 
+Dieses Szenario is quasi die Umkehrung des [Öffnens eines `SystemBrowsers`](Opening-a-System-Browser-via-Workspace). Wir wollen ihn nun nach der "Benutzung" mittels eines Mausklicks schließen. 
 
+Dafür erstellen wir erst einen `SystemBrowser`, um dann den Schließen-Button im Fenster zu holen. Auf diesem simulieren wir dann ein Click-Event, indem wir hintereinander die Events `redMouseDownAt:` und `redMouseUpAt:` senden.
 
 ## Code
 
