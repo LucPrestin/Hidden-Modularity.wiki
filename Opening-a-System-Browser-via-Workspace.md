@@ -10,7 +10,7 @@ One of the most important tools is the `SystemBrowser` as it is our window to th
 
 ## Hypotheses
 
-- Wir erwarten viele verschiedene Arten von Morphs zu erkennen. Darunter ListMorphs, Buttons und TextMorphs wie den integrierten code editor.
+- We expect to see many different types of morphs. Among them `ListMorphs`, `Buttons` and `TextMorphs` like the integrated code editor.
 
 ## Evaluation
 
