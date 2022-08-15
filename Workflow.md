@@ -1,6 +1,6 @@
 The workflow we followed has five steps:
 
-![image](https://user-images.githubusercontent.com/40767277/183485651-dc688463-d444-4368-80c6-8aa0edcf350c.png)
+![image](_images/183485651-dc688463-d444-4368-80c6-8aa0edcf350c.png)
 
 At first, we look at the broad **features** of squeak as mentioned in the [scenario overview](Scenarios). 
 
@@ -18,7 +18,7 @@ During that process we cross several system borders. For the time being it is ok
 
 Here they are:
 
-![image](https://user-images.githubusercontent.com/40767277/183483716-82f74730-bbe8-437f-adf6-e54f51bc88d3.png)
+![image](_images/183483716-82f74730-bbe8-437f-adf6-e54f51bc88d3.png)
 
 The **feature** is obviously part of squeak but at the same time, the list of features is documented in this wiki (have a look at the [scenarios page](Scenarios)). 
 
@@ -34,7 +34,7 @@ There we gain most of our **insights**. But some of them only really come forth 
 
 So, how does this process look in concrete terms? Here is an example for the scenario fetching the google website (with content access):
 
-![image](https://user-images.githubusercontent.com/40767277/183309056-e9b452e9-8ecc-4e80-9088-2546b6691ae9.png)
+![image](_images/183309056-e9b452e9-8ecc-4e80-9088-2546b6691ae9.png)
 
 We chose to look into network access by tracing an http-get request that we send to google's main website. Then we extract a graph from it and visualize it. Then, insights follow. For more detail on this scenario, have a look at [its detail page](Fetching-the-Google-Website#with-content-access).
 
