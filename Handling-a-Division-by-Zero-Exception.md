@@ -17,7 +17,7 @@ Handling exceptions is an essential part of robust programming. At the same time
 
 ## Evaluation
 
-| ![image](https://user-images.githubusercontent.com/40767277/184553078-8ec84058-347f-4cd3-aa4b-e63b65c84afe.png) | ![image](https://user-images.githubusercontent.com/40767277/184553093-b8f6c1ed-c9f7-4b81-b94a-e5daca901533.png) |
+| ![image](_images/184553078-8ec84058-347f-4cd3-aa4b-e63b65c84afe.png) | ![image](_images/184553093-b8f6c1ed-c9f7-4b81-b94a-e5daca901533.png) |
 | :---: | :---: |
 | Node size based on incoming and outgoing edges | Node size additionally under consideration of edge weights |
 
@@ -29,7 +29,7 @@ Broadly speaking, the hypothesis seems to be correct. There are a few classes in
 
 No meaningful statement can be made here based on the [Communicator Graph](Communicator-Graph). It has no explicit class that encapsulates the access to the stack. We could get a more detailed impression of this via the [Communicator Method Category Graph](Communicator-Method-Category-Graph):
 
-| ![image](https://user-images.githubusercontent.com/40767277/184553078-8ec84058-347f-4cd3-aa4b-e63b65c84afe.png) | ![image](https://user-images.githubusercontent.com/40767277/184553291-903c07f7-4002-4284-8c7c-0467b9d0519b.png) |
+| ![image](_images/184553078-8ec84058-347f-4cd3-aa4b-e63b65c84afe.png) | ![image](_images/184553291-903c07f7-4002-4284-8c7c-0467b9d0519b.png) |
 |:---:|:---:|
 |Communicator Graph|Communicator Method Category Graph|
 
