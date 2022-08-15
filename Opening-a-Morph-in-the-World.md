@@ -15,7 +15,7 @@ Morphs are the building blocks on which Squeak's graphical output is based. Sinc
 
 ## Evaluation
 
-![image](https://user-images.githubusercontent.com/40767277/184575952-81cec1db-8852-4fb5-9e3f-acd53c882aaf.png)
+![image](_images/184575952-81cec1db-8852-4fb5-9e3f-acd53c882aaf.png)
 
 ## Further insights (optionally)
 
@@ -23,9 +23,9 @@ Screenshots from older versions of the graph, on a more fine-grained data basis 
 
 | |
 |:---:|
-|![image](https://user-images.githubusercontent.com/40767277/167264579-999b96d7-c74c-4738-95b7-d00e3b2e9624.png)|
-|![image](https://user-images.githubusercontent.com/40767277/167264612-d8004e7c-b45e-433c-865b-ea07a580e695.png)|
-|![image](https://user-images.githubusercontent.com/40767277/167264647-6a0539cf-e83c-4aac-99ba-497758f37ff8.png)|
-|![image](https://user-images.githubusercontent.com/40767277/167264690-69837199-050f-47ea-aebc-9d9f4d80f2f2.png)|
-|![image](https://user-images.githubusercontent.com/40767277/167264776-d6a9bed1-4c8d-4277-8701-66e4f8ebe01a.png)|
-|![image](https://user-images.githubusercontent.com/40767277/167264790-05562a54-759c-4aac-a050-cdb470902af3.png)|
+|![image](_images/167264579-999b96d7-c74c-4738-95b7-d00e3b2e9624.png)|
+|![image](_images/167264612-d8004e7c-b45e-433c-865b-ea07a580e695.png)|
+|![image](_images/167264647-6a0539cf-e83c-4aac-99ba-497758f37ff8.png)|
+|![image](_images/167264690-69837199-050f-47ea-aebc-9d9f4d80f2f2.png)|
+|![image](_images/167264776-d6a9bed1-4c8d-4277-8701-66e4f8ebe01a.png)|
+|![image](_images/167264790-05562a54-759c-4aac-a050-cdb470902af3.png)|
