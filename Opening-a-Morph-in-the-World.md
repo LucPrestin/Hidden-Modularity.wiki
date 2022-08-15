@@ -1,6 +1,6 @@
 ## Description
 
-Morphs sind die Bausteine, auf denen der graphische Output von Squeak basiert. Da das ein feature ist, das wir untersuchen wollen, bietet es sich an, mit dem einfachsten Beispiel zu starten: dem Öffnen eines simplen Morphs in der Welt
+Morphs are the building blocks on which Squeak's graphical output is based. Since this is a feature we want to explore, it's a good idea to start with the simplest example: opening a simple morph in the world.
 
 ## Code
 
