@@ -1,6 +1,6 @@
 ## Description
 
-
+This scenario is about tracing the drawing of the `explorer`, one of the most important tools in Squeak. To do this, we create a nested dictionary as the object to be inspected. We then explore this dictionary.
 
 ## Code
 
