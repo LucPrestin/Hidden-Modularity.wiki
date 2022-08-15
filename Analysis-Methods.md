@@ -22,7 +22,7 @@ At the **trace level**, we have the following data points:
 
 At the **visualization level** we have the following parameters:
 
-![image](https://user-images.githubusercontent.com/40767277/184366764-c3c84a8c-98ed-43ec-8930-7fe09152eaf4.png)
+![image](_images/184366764-c3c84a8c-98ed-43ec-8930-7fe09152eaf4.png)
 
 In general, for all graphs, if aggregation would cause there to be $n$ edges between two nodes, they are merged into one edge with edge weight $n$.
 
