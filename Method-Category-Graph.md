@@ -1,6 +1,6 @@
 The Method Category Graph uses the following mapping between the trace data and the visualization parameters:
 
-<img src="https://user-images.githubusercontent.com/40767277/184424636-3c29bc4a-d982-44ca-8566-9e2f089014ab.png" height=300px>
+<img src="_images/184424636-3c29bc4a-d982-44ca-8566-9e2f089014ab.png" height=300px>
 
 The communicating objects are more or less ignored. 
 
@@ -10,6 +10,6 @@ The senders and receivers are used again to create the edges. Here, an edge is d
 
 **Example**:
 
-<img src="https://user-images.githubusercontent.com/40767277/184426756-810ddec4-d400-4a6b-811d-5c382a08a9ba.png" height=400px>
+<img src="_images/184426756-810ddec4-d400-4a6b-811d-5c382a08a9ba.png" height=400px>
 
 The example is taken from the scenario [Opening a Morph in the World](Opening-a-Morph-in-the-World).
