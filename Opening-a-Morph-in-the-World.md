@@ -19,7 +19,7 @@ Morphs sind die Bausteine, auf denen der graphische Output von Squeak basiert. D
 
 ## Further insights (optionally)
 
-Screenshots from older versions of the graph, on a more fine-grained data basis:
+Screenshots from older versions of the graph, on a more fine-grained data basis (colors don't match, as we changed the color calculation mid-project):
 
 | |
 |:---:|
