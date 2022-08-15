@@ -34,8 +34,8 @@ Especially when interpreting the distance between nodes, one has to be somewhat 
 
 See this example from the scenario [Opening a Morph in the World](Opening-a-Morph-in-the-World).
 
-<img src="https://user-images.githubusercontent.com/40767277/184377518-67884bda-b076-4efe-bb68-22e21f4a7a6f.png" height=400px>
-<img src="https://user-images.githubusercontent.com/40767277/184379988-32ac4fd1-5c7b-4415-9854-75896f0c3134.png" height=400px>
+<img src="_images/184377518-67884bda-b076-4efe-bb68-22e21f4a7a6f.png" height=400px>
+<img src="_images/184379988-32ac4fd1-5c7b-4415-9854-75896f0c3134.png" height=400px>
 
 For example, `Color` is located right next to `Error` and `ExceptionSet`, but has no edge to it. The only edge is to the morph. `PasteUpMorph` and `Morph` are quite far from each other, but have a direct edge to each other.
 
